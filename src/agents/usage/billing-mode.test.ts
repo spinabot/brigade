@@ -22,6 +22,8 @@ const EXPECTED: Record<string, ReturnType<typeof classifyBillingMode>> = {
 	// Same shape: a multi-model gateway that bills per token at each upstream
 	// model's rate, so a turn costs real money and the cost must render.
 	tokensmarket: "metered",
+	// Metered per-token API (Cyber v1 and OpenAI-compatible endpoints).
+	nodecode: "metered",
 	groq: "metered",
 	cerebras: "metered",
 	xai: "metered",

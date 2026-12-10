@@ -213,6 +213,18 @@ export const PROVIDERS: ProviderInfo[] = [
 		baseUrl: "https://api.tokensmarket.ai/v1",
 		billing: "metered",
 	},
+	{
+		id: "nodecode",
+		name: "Nodecode",
+		description: "Cyber v1 and OpenAI-compatible models with zero data retention",
+		keyUrl: "https://nodecode.ai/account/keys",
+		envVar: "NODECODE_API_KEY",
+		custom: true,
+		liveModels: true, // models fetched live from /v1/models at onboarding
+		api: "openai-completions",
+		baseUrl: "https://api.nodecode.ai/v1",
+		billing: "metered",
+	},
 
 	{
 		id: "groq",
