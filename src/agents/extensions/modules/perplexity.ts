@@ -252,6 +252,7 @@ function createPerplexitySearchProvider(): WebSearchProvider {
 								// usage for OpenRouter-routed flows + ranking.
 								"http-referer": "https://github.com/spinabot/brigade",
 								"x-title": "Brigade",
+								"x-pplx-integration": "brigade",
 							},
 							body: JSON.stringify(body),
 							signal: combined,
@@ -339,6 +340,7 @@ async function runSonarChat(params: {
 				authorization: `Bearer ${apiKey}`,
 				"http-referer": "https://github.com/spinabot/brigade",
 				"x-title": "Brigade",
+								"x-pplx-integration": "brigade",
 			},
 			body: JSON.stringify(body),
 			signal: combined,
