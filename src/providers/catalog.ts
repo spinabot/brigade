@@ -319,7 +319,7 @@ export const PROVIDERS: ProviderInfo[] = [
 		custom: true,
 		api: "anthropic-messages",
 		baseUrl: "https://api.minimax.io/anthropic",
-		models: ["MiniMax-M2.7", "MiniMax-M3"],
+		models: ["MiniMax-M2.7", "MiniMax-M3", "DeepSeek-Flash"],
 	},
 	{
 		id: "deepseek-sub",
