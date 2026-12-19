@@ -819,6 +819,20 @@ your approval prompts — on a subscription, at no marginal token cost. See
 Brave, Exa, Perplexity, Firecrawl, SearXNG (keyed) and DuckDuckGo, Wikipedia, Hacker
 News, arXiv, GitHub, npm, local Ollama (keyless).
 
+**Parallel** (keyless, opt-in) runs `web_search` through Parallel's free,
+rate-limited MCP endpoint (`https://mcp.parallel.ai/mcp`,
+[quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)). It never
+self-selects. Turn it on by picking it in `brigade onboard web` (pins it as the only
+backend), or with `brigade config set tools.web.search.providers.parallel.enabled true`
+(used when no keyed provider is set, with DuckDuckGo still behind it as the fallback).
+The agent can also call it per query with `provider: "parallel"` once enabled. Each
+search sends only the query text, as one objective plus 1-3 short keyword queries,
+with a `Brigade/<version>` User-Agent and no key. `site:example.com` is supported and
+enforced on the results; country, language and date filters are not. A 429 puts it in
+the usual 10-minute cooldown. Undo with `brigade config unset
+tools.web.search.providers.parallel` (and `brigade config unset tools.web.search.provider`
+if you pinned it).
+
 ---
 
 ## Configuration & storage

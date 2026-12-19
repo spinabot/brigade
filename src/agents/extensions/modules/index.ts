@@ -22,6 +22,7 @@ import { githubSearchModule } from "./github-search.js";
 import { hackerNewsModule } from "./hackernews.js";
 import { npmSearchModule } from "./npm-search.js";
 import { ollamaSearchModule } from "./ollama-search.js";
+import { parallelModule } from "./parallel.js";
 import { perplexityModule } from "./perplexity.js";
 import { searxngModule } from "./searxng.js";
 import { tavilyModule } from "./tavily.js";
@@ -64,6 +65,7 @@ export const BUNDLED_MODULES: BrigadeModule[] = [
 	//     45  Perplexity search (research-mode)
 	//     50  Firecrawl search (same key as fetch)
 	//     90  Ollama local web search (free when daemon running)
+	//     95  Parallel (keyless MCP, opt-in: inert until pinned or enabled)
 	//     100 DuckDuckGo (keyless HTML scrape + Instant Answer fast-path)
 	//     150 Wikipedia (keyless, specialised: definitions / overviews)
 	//     160 Hacker News Algolia (keyless, specialised: tech / startup signal)
@@ -85,6 +87,7 @@ export const BUNDLED_MODULES: BrigadeModule[] = [
 	hackerNewsModule,
 	npmSearchModule,
 	ollamaSearchModule,
+	parallelModule,
 	perplexityModule,
 	searxngModule,
 	tavilyModule,
