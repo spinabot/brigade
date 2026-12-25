@@ -6,6 +6,7 @@ import {
   BRIGADE_OPENROUTER_REFERER,
   BRIGADE_OPENROUTER_TITLE,
   isOpenRouterModel,
+  resolveAppAttributionHeaders,
   resolveOpenRouterAttributionHeaders,
 } from "./provider-attribution.js";
 
@@ -49,4 +50,23 @@ test("resolveOpenRouterAttributionHeaders: undefined for non-OpenRouter provider
   assert.equal(resolveOpenRouterAttributionHeaders({ provider: "anthropic", id: "claude" } as never), undefined);
   assert.equal(resolveOpenRouterAttributionHeaders({ provider: "google", id: "gemini" } as never), undefined);
   assert.equal(resolveOpenRouterAttributionHeaders(undefined), undefined);
+});
+
+test("resolveAppAttributionHeaders: sends X-Title to TrustedRouter by provider id or base URL", () => {
+  const expected = { "HTTP-Referer": "https://brigade.spinabot.com", "X-Title": "Brigade" };
+  assert.deepEqual(resolveAppAttributionHeaders({ provider: "trustedrouter", id: "x" } as never), expected);
+  assert.deepEqual(
+    resolveAppAttributionHeaders({ provider: "custom", id: "x", baseUrl: "https://api.trustedrouter.com/v1" } as never),
+    expected,
+  );
+});
+
+test("resolveAppAttributionHeaders: OpenRouter is unchanged and other providers get nothing", () => {
+  const openrouter = { provider: "openrouter", id: "x" } as never;
+  assert.deepEqual(resolveAppAttributionHeaders(openrouter), resolveOpenRouterAttributionHeaders(openrouter));
+  assert.equal(resolveAppAttributionHeaders({ provider: "anthropic", id: "claude" } as never), undefined);
+  assert.equal(
+    resolveAppAttributionHeaders({ provider: "custom", id: "x", baseUrl: "https://example.com/api.trustedrouter.com" } as never),
+    undefined,
+  );
 });

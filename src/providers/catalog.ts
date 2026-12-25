@@ -213,6 +213,18 @@ export const PROVIDERS: ProviderInfo[] = [
 		baseUrl: "https://api.tokensmarket.ai/v1",
 		billing: "metered",
 	},
+	{
+		id: "trustedrouter",
+		name: "TrustedRouter",
+		description: "Multi-model gateway with attested, encrypted routing",
+		keyUrl: "https://trustedrouter.com/console/api-keys?utm_source=brigade",
+		envVar: "TRUSTEDROUTER_API_KEY",
+		custom: true,
+		liveModels: true, // models fetched live from /v1/models at onboarding
+		api: "openai-completions",
+		baseUrl: "https://api.trustedrouter.com/v1",
+		billing: "metered",
+	},
 
 	{
 		id: "groq",

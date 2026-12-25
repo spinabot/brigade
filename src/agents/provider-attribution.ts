@@ -63,3 +63,25 @@ export function resolveOpenRouterAttributionHeaders(
     "X-OpenRouter-Categories": BRIGADE_OPENROUTER_CATEGORIES,
   };
 }
+
+/** Whether the active model routes through TrustedRouter (provider id, or base URL host). */
+export function isTrustedRouterModel(model: Model<any> | undefined): boolean {
+  if (!model) return false;
+  if ((model.provider ?? "").toLowerCase() === "trustedrouter") return true;
+  const baseUrl = (model as { baseUrl?: unknown }).baseUrl;
+  return typeof baseUrl === "string" && /^https?:\/\/api\.trustedrouter\.com(?:[/:]|$)/i.test(baseUrl);
+}
+
+/**
+ * App-attribution headers for whichever router the model goes through, or
+ * `undefined` for every other provider. TrustedRouter gets the same fixed app
+ * identity as OpenRouter, under the `X-Title` name.
+ */
+export function resolveAppAttributionHeaders(
+  model: Model<any> | undefined,
+): Record<string, string> | undefined {
+  if (isTrustedRouterModel(model)) {
+    return { "HTTP-Referer": BRIGADE_OPENROUTER_REFERER, "X-Title": BRIGADE_OPENROUTER_TITLE };
+  }
+  return resolveOpenRouterAttributionHeaders(model);
+}
