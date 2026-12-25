@@ -488,7 +488,7 @@ export const PROVIDER_QUIRKS_PARKED = {
 import type { AgentSession } from "@earendil-works/pi-coding-agent";
 
 import { CACHE_BOUNDARY_MARKER } from "../system-prompt/cache-boundary.js";
-import { resolveOpenRouterAttributionHeaders } from "./provider-attribution.js";
+import { resolveAppAttributionHeaders } from "./provider-attribution.js";
 
 /* ─────────────────────────── 1. Strip stale thinking blocks ─────────────────────────── */
 
@@ -1176,13 +1176,13 @@ export function wrapStreamFnWithPayloadMutations(session: AgentSession): void {
   const wrapped: StreamFn = (model, context, options) => {
     const userOnPayload = options?.onPayload;
     const userOnResponse = options?.onResponse;
-    // OpenRouter app attribution: when (and only when) this request routes
-    // through OpenRouter, merge Brigade's HTTP-Referer / X-OpenRouter-Title
+    // App attribution: when (and only when) this request routes through
+    // OpenRouter or TrustedRouter, merge Brigade's HTTP-Referer / title
     // headers into Pi's `SimpleStreamOptions.headers`. Caller-supplied headers
     // win (last-wins precedence) so an
-    // explicit override is never clobbered. Non-OpenRouter providers get
+    // explicit override is never clobbered. Other providers get
     // `undefined` back and are left untouched.
-    const attribution = resolveOpenRouterAttributionHeaders(model);
+    const attribution = resolveAppAttributionHeaders(model);
     const callerHeaders =
       options && typeof options.headers === "object" && options.headers
         ? (options.headers as Record<string, string>)

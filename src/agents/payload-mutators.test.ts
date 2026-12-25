@@ -259,6 +259,11 @@ test("wrapStreamFnWithPayloadMutations: injects Brigade attribution headers for 
   assert.equal(opts?.headers?.["X-OpenRouter-Categories"], "cli-agent");
 });
 
+test("wrapStreamFnWithPayloadMutations: sends Brigade's X-Title to TrustedRouter", () => {
+  const opts = captureWrappedOptions({ provider: "trustedrouter", id: "deepseek/deepseek-v4-flash" }, {});
+  assert.deepEqual(opts?.headers, { "HTTP-Referer": "https://brigade.spinabot.com", "X-Title": "Brigade" });
+});
+
 test("wrapStreamFnWithPayloadMutations: does NOT add headers for non-OpenRouter providers", () => {
   // Anthropic / Vertex / Bedrock must be left untouched — no headers key added.
   const anthropic = captureWrappedOptions({ provider: "anthropic", id: "claude" }, {});

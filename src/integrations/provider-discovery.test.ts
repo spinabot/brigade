@@ -93,6 +93,24 @@ describe("fetchOpenAICompatibleModelIds — live model discovery (NVIDIA NIM etc
 		});
 	});
 
+	it("reads vendor-prefixed ids from TrustedRouter's OpenRouter-shaped listing", async () => {
+		mockFetch({
+			object: "list",
+			data: [
+				{
+					id: "deepseek/deepseek-v4-flash",
+					context_length: 1048576,
+					architecture: { input_modalities: ["text"], output_modalities: ["text"] },
+					supported_parameters: ["tools", "temperature"],
+				},
+				{ id: "anthropic/claude-sonnet-5.5" },
+				{ id: "qwen/qwen3-embedding-8b" }, // embedding — excluded
+			],
+		});
+		const listed = await fetchOpenAICompatibleModelIds("https://api.trustedrouter.com/v1", "k");
+		assert.deepEqual(listed, { ok: true, ids: ["deepseek/deepseek-v4-flash", "anthropic/claude-sonnet-5.5"] });
+	});
+
 	it("reports unavailable on a failed request (bad key / unreachable) — never throws", async () => {
 		mockFetch({ error: "unauthorized" }, false);
 		assert.deepEqual(await fetchOpenAICompatibleModelIds("https://integrate.api.nvidia.com/v1", "bad"), {
