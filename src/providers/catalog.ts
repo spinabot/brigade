@@ -202,6 +202,19 @@ export const PROVIDERS: ProviderInfo[] = [
 		billing: "metered",
 	},
 	{
+		id: "martllm",
+		name: "MartLLM",
+		description: "Open market of model offers on one key, routed to the cheapest working seller",
+		keyUrl: "https://martllm.com/dashboard/keys",
+		envVar: "MARTLLM_API_KEY",
+		custom: true,
+		liveModels: true, // models fetched live from /v1/models at onboarding
+		api: "openai-completions",
+		baseUrl: "https://api.martllm.com/v1",
+		// Prepaid open market: each request is served by the cheapest working offer and billed per token.
+		billing: "metered",
+	},
+	{
 		id: "tokensmarket",
 		name: "Token Market",
 		description: "Multi-model AI gateway with OpenAI-compatible access",
