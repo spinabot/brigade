@@ -213,6 +213,18 @@ export const PROVIDERS: ProviderInfo[] = [
 		baseUrl: "https://api.tokensmarket.ai/v1",
 		billing: "metered",
 	},
+	{
+		id: "builditomi",
+		name: "BuildItOmi",
+		description: "Arka 1.3 Max, text and image input, tool calling",
+		keyUrl: "https://arka.builditomi.com/keys",
+		envVar: "ARKA_API_KEY",
+		custom: true,
+		liveModels: true, // models fetched live from /v1/models at onboarding
+		api: "openai-completions",
+		baseUrl: "https://api.builditomi.com/v1",
+		billing: "metered",
+	},
 
 	{
 		id: "groq",
